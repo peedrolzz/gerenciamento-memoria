@@ -18,7 +18,7 @@ let ultimoLru;
 let pageFaultsLru;
 let hitsLru;
 
-function passoFifo(pagina) {
+function fifo(pagina) {
   const onde = moldurasFifo.indexOf(pagina);
   let destino = onde;
   let hit = true;
@@ -39,7 +39,7 @@ function passoFifo(pagina) {
   passosFifo.push(ultimoFifo);
 }
 
-function passoLru(pagina) {
+function lru(pagina) {
   const onde = moldurasLru.indexOf(pagina);
   let destino = onde;
   let hit = true;
@@ -159,8 +159,8 @@ function desenhar() {
 function avancar() {
   if (passo < sequencia.length) {
     const pagina = sequencia[passo];
-    passoFifo(pagina);
-    passoLru(pagina);
+    fifo(pagina);
+    lru(pagina);
     passo++;
   }
   desenhar();
