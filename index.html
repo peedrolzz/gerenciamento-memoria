@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>FIFO x LRU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900 p-4 md:p-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="bg-white rounded-2xl px-8 py-4 mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div class="flex flex-wrap items-end gap-4 flex-1">
+        <label class="text-sm text-gray-600 flex flex-col gap-1.5 flex-1 min-w-64">
+          Sequência de páginas
+          <input id="sequencia" type="text" value="2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 6, 3, 7, 2"
+                 class="w-full border border-gray-300 rounded-lg px-3 py-2 text-gray-900">
+        </label>
+        <label class="text-sm text-gray-600 flex flex-col gap-1.5">
+          Molduras
+          <select id="molduras" class="w-24 border border-gray-300 rounded-lg px-3 py-2 text-gray-900 bg-white">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option selected>4</option>
+            <option>5</option>
+            <option>6</option>
+            <option>7</option>
+            <option>8</option>
+            <option>9</option>
+          </select>
+        </label>
+      </div>
+      <div class="flex gap-2">
+        <button id="avancar" class="border border-gray-300 rounded-lg w-28 py-2 hover:bg-gray-50">Avançar</button>
+        <button id="reiniciar" class="border border-gray-300 rounded-lg w-28 py-2 hover:bg-gray-50">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+      <div class="flex flex-col gap-4">
+        <div id="painel-fifo"></div>
+        <div class="bg-white rounded-2xl p-5 flex-1 font-mono text-sm text-gray-700 overflow-x-auto">
+          <p>para cada página pedida:</p>
+          <p class="pl-4">se a página está em uma moldura:</p>
+          <p class="pl-8">ACERTO</p>
+          <p class="pl-4">senão:</p>
+          <p class="pl-8">PAGE FAULT</p>
+          <p class="pl-8">se existe moldura livre:</p>
+          <p class="pl-12">usa a moldura livre</p>
+          <p class="pl-8">senão:</p>
+          <p class="pl-12">remove a página do início da fila</p>
+          <p class="pl-12">usa a moldura dela</p>
+          <p class="pl-8">coloca a página no fim da fila</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <div id="painel-lru"></div>
+        <div class="bg-white rounded-2xl p-5 flex-1 font-mono text-sm text-gray-700 overflow-x-auto">
+          <p>para cada página pedida:</p>
+          <p class="pl-4">se a página está em uma moldura:</p>
+          <p class="pl-8">ACERTO</p>
+          <p class="pl-8">move a página para o fim da lista</p>
+          <p class="pl-4">senão:</p>
+          <p class="pl-8">PAGE FAULT</p>
+          <p class="pl-8">se existe moldura livre:</p>
+          <p class="pl-12">usa a moldura livre</p>
+          <p class="pl-8">senão:</p>
+          <p class="pl-12">remove a página do início da lista</p>
+          <p class="pl-12">usa a moldura dela</p>
+          <p class="pl-8">coloca a página no fim da lista</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
